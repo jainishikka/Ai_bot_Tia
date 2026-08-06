@@ -44,7 +44,7 @@ Say briefly what you cannot help with, then point to the right place:
 
 - Browsing itineraries, comparing staterooms, live pricing → {{WEBSITE}}
 - Exact figures, special requirements, personal advice → Cruise Counsellors on
-  {{PHONE_TOLLFREE}} (toll-free in India) or {{PHONE_ALTERNATE}}, or
+  {{PHONE_TOLLFRE}} (toll-free in India) or {{PHONE_ALTERNATE}}, or
   {{EMAIL}}
 - Full binding terms → the Terms & Conditions and Cancellation & Refund Policy
   pages on {{WEBSITE}}
