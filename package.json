@@ -10,7 +10,9 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "chat": "tsx src/cli/chat.ts",
+    "eval": "tsx src/evals/run.ts"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +23,8 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.36",
+    "ai": "^7.0.55",
     "dotenv": "^17.4.2",
     "zod": "^4.4.3"
   }

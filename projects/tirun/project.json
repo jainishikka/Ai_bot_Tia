@@ -5,9 +5,10 @@
 
   "model": {
     "provider": "google",
-    "model": "gemini-2.5-flash",
+    "model": "gemini-3.5-flash",
     "temperature": 0.2,
-    "maxOutputTokens": 600
+    "maxOutputTokens": 800,
+    "reasoning":"none"
   },
 
   "contacts": {
@@ -19,7 +20,7 @@
 
   "prompt": {
     "file": "prompt.md",
-    "version": "2026-08-06.1"
+    "version": "2026-08-06.2"
   },
 
   "knowledge": {

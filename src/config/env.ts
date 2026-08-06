@@ -16,6 +16,10 @@ const EnvSchema = z.object({
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 
   PROJECTS_DIR: z.string().default("projects"),
+  
+  GOOGLE_GENERATIVE_AI_API_KEY: z
+    .string()
+    .min(1, "required — get one free at https://aistudio.google.com/apikey"),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

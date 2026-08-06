@@ -14,6 +14,9 @@ const ProjectConfigSchema = z.object({
     model: z.string().min(1),
     temperature: z.number().min(0).max(2).default(0.2),
     maxOutputTokens: z.number().int().positive().default(600),
+    reasoning: z
+      .enum(["provider-default", "none", "minimal", "low", "medium", "high", "xhigh"])
+      .default("none"),
   }),
 
   contacts: z.object({
