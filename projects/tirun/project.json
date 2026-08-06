@@ -1,0 +1,38 @@
+{
+  "id": "tirun",
+  "displayName": "Tirun Travel Marketing",
+  "assistantName": "Tia",
+
+  "model": {
+    "provider": "google",
+    "model": "gemini-2.5-flash",
+    "temperature": 0.2,
+    "maxOutputTokens": 600
+  },
+
+  "contacts": {
+    "website": "www.tirun.com",
+    "email": "online@tirun.com",
+    "phoneTollFree": "1800-11-5464",
+    "phoneAlternate": "+91-11-4906-1000"
+  },
+
+  "prompt": {
+    "file": "prompt.md",
+    "version": "2026-08-06.1"
+  },
+
+  "knowledge": {
+    "file": "knowledge.md",
+    "sourceLabel": "Tirun Multi-Brand FAQ",
+    "lastUpdated": "27 July 2026"
+  },
+
+  "allowedOrigins": ["http://localhost:5173", "https://www.tirun.com"],
+
+  "limits": {
+    "messagesPerSessionPerHour": 40,
+    "messagesPerIpPerHour": 120,
+    "maxMessageLength": 1000
+  }
+}
