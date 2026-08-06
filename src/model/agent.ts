@@ -1,4 +1,10 @@
-import { generateText, isStepCount, type ModelMessage, type ToolSet } from "ai";
+import {
+  generateText,
+  streamText,
+  isStepCount,
+  type ModelMessage,
+  type ToolSet,
+} from "ai";
 import { resolveModel } from "./provider.js";
 import type { LoadedProject } from "../config/project.js";
 
@@ -54,6 +60,47 @@ export async function runAgent(
     outputTokens: result.usage.outputTokens,
     finishReason: result.finishReason,
     steps: result.steps.length,
+    latencyMs: Date.now() - startedAt,
+  };
+}
+
+export async function streamAgent(
+  project: LoadedProject,
+  messages: ModelMessage[],
+  options: { onDelta: (text: string) => void; abortSignal?: AbortSignal },
+): Promise<AgentReply> {
+  const startedAt = Date.now();
+
+  const result = streamText({
+    model: resolveModel(project.config),
+    instructions: project.systemPrompt,
+    messages,
+    temperature: project.config.model.temperature,
+    maxOutputTokens: project.config.model.maxOutputTokens,
+    reasoning: project.config.model.reasoning,
+    timeout: 30_000,
+    maxRetries: 2,
+    ...(options.abortSignal ? { abortSignal: options.abortSignal } : {}),
+  });
+
+  for await (const chunk of result.textStream) {
+    options.onDelta(chunk);
+  }
+
+  const [text, usage, finishReason, steps] = await Promise.all([
+    result.text,
+    result.usage,
+    result.finishReason,
+    result.steps,
+  ]);
+
+  return {
+    text,
+    truncated: finishReason === "length",
+    inputTokens: usage.inputTokens,
+    outputTokens: usage.outputTokens,
+    finishReason,
+    steps: steps.length,
     latencyMs: Date.now() - startedAt,
   };
 }
