@@ -1,4 +1,5 @@
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
+import { resolve } from "node:path";
 import { healthRouter } from "./routes/health.js";
 import { chatRouter } from "./routes/chat.js";
 import { logger } from "../lib/logger.js";
@@ -26,6 +27,12 @@ export function createApp(): Express {
 
   app.use(healthRouter);
   app.use(chatRouter);
+
+  // Demo page only. The real widget is served from the host site, not here.
+  app.use(express.static(resolve(process.cwd(), "public")));
+  app.get("/demo", (_req, res) => {
+    res.sendFile(resolve(process.cwd(), "public/demo.html"));
+  });
 
   app.use((_req, res) => {
     res.status(404).json({ error: { code: "not_found" } });
